@@ -328,7 +328,7 @@ def createToolsetMenuItems(m, rootPath, fullPath, delete, allToolsetsList, isLoc
               subfilename = fullFileName[i:]
             else:
               #COMMENT: should never happen, but just in case ...
-              subfilename = fullfilename
+              subfilename = fullFileName
             if isLocal and (subfilename in allToolsetsList):
               #COMMENT: if we've already appended [user] to the menu name, don't need it on the filename
               if (i != -1) and subfilename[len("SharedToolSets/"):].find("/") == -1:
@@ -342,4 +342,5 @@ def createToolsetMenuItems(m, rootPath, fullPath, delete, allToolsetsList, isLoc
             m.addCommand(group, 'shared_toolsets.toolsetLoader("%s")' %  fullFileName, "")            
             retval = True
   return retval
+
 
